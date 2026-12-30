@@ -1,0 +1,91 @@
+name: Tâche de développement
+description: Décrire une tâche assez petite pour un seul agent, une seule branche et une seule PR.
+title: "[Tâche] "
+labels:
+  - "status:ready"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Une issue = un agent = une branche = une PR.**
+        Décrivez un périmètre fermé. Lisez `AGENTS.md` avant de commencer.
+        N'indiquez jamais de secret, de token ou de donnée personnelle ici.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type de travail
+      options:
+        - Fonctionnalité
+        - Correction
+        - Documentation
+        - Maintenance
+    validations:
+      required: true
+
+  - type: dropdown
+    id: zone
+    attributes:
+      label: Zone principale
+      description: Choisissez la zone qui possède la majorité des fichiers modifiés.
+      options:
+        - Socle et intégration (area:integration)
+        - Grimoire (area:grimoire)
+        - Magie (area:magic)
+        - Anti-magie (area:antimagie)
+        - Monde et escouades (area:monde)
+        - Client et interface (area:client)
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexte et objectif
+      description: Pourquoi cette tâche existe et quel résultat est attendu.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Périmètre (fichiers et dossiers)
+      description: Liste les chemins que l'agent a le droit de modifier. Sois précis.
+      placeholder: |
+        - src/main/java/com/blackclover/...
+        - src/main/resources/assets/blackclover/...
+        - src/main/resources/assets/blackclover/lang/en_us.json (ajout de clés uniquement)
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Hors périmètre
+      description: Ce que cette issue ne doit pas faire.
+      placeholder: |
+        - Ne pas modifier le socle ni les fichiers réservés à l'Intégration
+        - Ne pas refactoriser les autres modules
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères d'acceptation
+      description: Liste vérifiable. Chaque point doit pouvoir être testé.
+      placeholder: |
+        - [ ] Comportement attendu : ...
+        - [ ] Traductions en_us et fr_fr ajoutées
+        - [ ] ./gradlew build passe
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dépendances et fichiers partagés
+      description: Autres issues, PR, ou besoin d'une modification en zone Intégration. Écrire "Aucune" si rien.
+      placeholder: Aucune
+    validations:
+      required: false

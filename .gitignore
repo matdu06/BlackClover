@@ -1,0 +1,40 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+bin/
+.classpath
+.project
+*.launch
+.eclipse/
+
+# Worktrees des agents
+.worktrees/
+
+# Exécution Minecraft
+run/
+run-*/
+
+# Secrets et fichiers locaux
+.env
+.env.*
+!.env.example
+.jdks/
+*.log
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# Système
+*.DS_Store
+Thumbs.db

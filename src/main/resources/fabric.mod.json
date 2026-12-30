@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "blackclover",
+  "version": "${version}",
+  "name": "Black Clover",
+  "description": "Mod Fabric non officiel inspiré de l'anime Black Clover : grimoires, mana, magie et anti-magie.",
+  "authors": [
+    "Black Clover Mod Contributors"
+  ],
+  "license": "MIT",
+  "icon": "assets/blackclover/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.blackclover.BlackCloverMod",
+      "com.blackclover.grimoire.GrimoireModule"
+    ],
+    "client": [
+      "com.blackclover.client.BlackCloverClient"
+    ]
+  },
+  "mixins": [
+    "blackclover.mixins.json",
+    {
+      "config": "blackclover.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.8",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

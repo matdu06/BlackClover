@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - edited
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v6
+
+      - name: Valider le wrapper Gradle
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Installer Java 25 pour Gradle
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: microsoft
+          cache: gradle
+
+      - name: Rendre gradlew exécutable
+        run: chmod +x ./gradlew
+
+      - name: Compiler et tester
+        run: ./gradlew build
+
+      - name: Publier le jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: blackclover-jar
+          path: build/libs/
+          if-no-files-found: error
+          retention-days: 7
+
+  pr-linked-issue:
+    name: pr-linked-issue
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Vérifier qu'une issue est liée
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if ! printf '%s\n' "$PR_BODY" | grep -Eiq '(close[sd]?|fix(e[sd])?|resolve[sd]?)[[:space:]]+#[0-9]+'; then
+            echo "::error::La PR doit lier une issue avec 'Closes #<numéro>' dans sa description."
+            exit 1
+          fi
+          echo "Issue liée détectée."
