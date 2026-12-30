@@ -30,12 +30,44 @@ public final class GrimoireItems {
                     .rarity(Rarity.UNCOMMON)
     );
 
+    /** Grimoire de depart, commun, mana neutre (premiere vague). */
+    public static final Item THREE_LEAF_GRIMOIRE = register(
+            "three_leaf_grimoire",
+            GrimoireItem::new,
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.COMMON)
+    );
+
+    /** Grimoire rare de vent (premiere vague). */
+    public static final Item FOUR_LEAF_GRIMOIRE = register(
+            "four_leaf_grimoire",
+            GrimoireItem::new,
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.RARE)
+    );
+
+    /** Grimoire noir a cinq feuilles, rarete « legendaire » representee par EPIC (premiere vague). */
+    public static final Item BLACK_FIVE_LEAF_GRIMOIRE = register(
+            "black_five_leaf_grimoire",
+            GrimoireItem::new,
+            new Item.Properties()
+                    .stacksTo(1)
+                    .rarity(Rarity.EPIC)
+    );
+
     private GrimoireItems() {
     }
 
     public static void initialize() {
         ItemGroupEvents.modifyEntriesEvent(BlackCloverCreativeTabs.BLACK_CLOVER_KEY)
-                .register(entries -> entries.accept(GRIMOIRE));
+                .register(entries -> {
+                    entries.accept(GRIMOIRE);
+                    entries.accept(THREE_LEAF_GRIMOIRE);
+                    entries.accept(FOUR_LEAF_GRIMOIRE);
+                    entries.accept(BLACK_FIVE_LEAF_GRIMOIRE);
+                });
     }
 
     private static Item register(String name, Function<Item.Properties, Item> itemFactory, Item.Properties properties) {

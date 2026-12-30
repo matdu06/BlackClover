@@ -1,4 +1,7 @@
 {
   "itemGroup.blackclover": "Black Clover",
-  "item.blackclover.grimoire": "Grimoire"
+  "item.blackclover.grimoire": "Grimoire",
+  "item.blackclover.three_leaf_grimoire": "Grimoire à trois feuilles",
+  "item.blackclover.four_leaf_grimoire": "Grimoire à quatre feuilles (Vent)",
+  "item.blackclover.black_five_leaf_grimoire": "Grimoire noir à cinq feuilles"
 }
