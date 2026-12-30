@@ -4,7 +4,14 @@ plugins {
 
 repositories {
     // Loom ajoute automatiquement les dépôts nécessaires (Minecraft, Fabric, Maven Central).
-    // N'ajoutez un dépôt que pour une dépendance externe validée dans une issue.
+    // Modrinth Maven : bibliothèques VFX embarquées (issue #1).
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content {
+            includeGroup 'maven.modrinth'
+        }
+    }
 }
 
 loom {
@@ -23,6 +30,19 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // Bibliothèques VFX embarquées dans le jar (META-INF/jars) pour une installation en un seul fichier.
+    // Les identifiants Modrinth servent de groupId : bHnfm1ou = ParticleDrawing,
+    // PD0t9KBl = Spell Renderer, 8BmcQJ2H = GeckoLib.
+    // ParticleDrawing embarque kotlin-stdlib dans META-INF/jars ; Fabric Loader
+    // ne résout pas les jars imbriqués récursivement, il faut donc l'inclure à côté.
+    modImplementation "maven.modrinth:bHnfm1ou:${project.particle_drawing_version}"
+    include(modImplementation("org.jetbrains.kotlin:kotlin-stdlib:${project.kotlin_stdlib_version}"))
+    modImplementation "maven.modrinth:PD0t9KBl:${project.spell_renderer_version}"
+    modImplementation "maven.modrinth:8BmcQJ2H:${project.geckolib_version}"
+    include "maven.modrinth:bHnfm1ou:${project.particle_drawing_version}"
+    include "maven.modrinth:PD0t9KBl:${project.spell_renderer_version}"
+    include "maven.modrinth:8BmcQJ2H:${project.geckolib_version}"
 }
 
 processResources {

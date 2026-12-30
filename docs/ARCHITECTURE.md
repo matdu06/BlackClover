@@ -63,3 +63,23 @@ Le mod est découpé en **modules verticaux** pour que plusieurs agents puissent
 - Minecraft `1.21.8`, mappings officiels Mojang (`loom.officialMojangMappings()`), Java 21.
 - Les noms de classes Minecraft suivent les mappings Mojang (`ResourceLocation`, `Item.Properties`, `CreativeModeTab`, `BuiltInRegistries`, etc.), pas Yarn (`Identifier`, `Item.Settings`, `ItemGroup`). Vérifiez les exemples de ce dépôt avant d'utiliser un tutoriel Yarn.
 - Modèle d'item depuis 1.21.4+ : un fichier `items/<id>.json` pointe vers le modèle, qui pointe vers la texture.
+
+## Bibliothèques VFX et rendu (intégration #1)
+
+Le mod embarque ses bibliothèques via `include` de Fabric Loom (`META-INF/jars` + champ `jars` généré dans `fabric.mod.json`) : l'installation se fait en un seul fichier, sans dépendance externe à ajouter dans `mods/`. Le dépôt `https://api.modrinth.com/maven` est déclaré dans `build.gradle` et les versions dans `gradle.properties`.
+
+| Coordonnée Maven | Bibliothèque | Version | Usage prévu |
+| --- | --- | --- | --- |
+| `maven.modrinth:bHnfm1ou` | ParticleDrawing | `1.0.41-BETA+mc1.21.8-fabric` | Formes, émetteurs et animations de particules synchronisées serveur/client |
+| `maven.modrinth:PD0t9KBl` | Spell Renderer | `26.4` | Rendu de sorts et effets visuels |
+| `maven.modrinth:8BmcQJ2H` | GeckoLib | `5.2.2` | Modèles animés et animations d'entités |
+| `org.jetbrains.kotlin:kotlin-stdlib` | Runtime Kotlin | `2.4.10` | Requis par ParticleDrawing |
+
+ParticleDrawing embarque lui-même `kotlin-stdlib` dans `META-INF/jars` ; Fabric Loader ne résolvant pas récursivement les jars imbriqués, `kotlin-stdlib` est inclus explicitement au même niveau pour éviter `NoClassDefFoundError: kotlin/jvm/internal/Intrinsics`.
+
+Bibliothèques évaluées et **non intégrées** :
+- **VisionCore** : aucune version publiée sur Modrinth Maven pour Fabric ; compagnon d'un plugin Paper sans artifact Fabric 1.21.8.
+- **BetterModel** : pas de build Fabric pour 1.21.8 (uniquement 26.3 / 26.4.1).
+- **« Better Models »** : pack de ressources, pas une bibliothèque de rendu.
+
+Les modules de gameplay utilisent ces API depuis leur propre package (`magic`, `client`, etc.) sans toucher au socle ni aux fichiers réservés à l'Intégration.

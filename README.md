@@ -16,8 +16,20 @@ Mod Minecraft Fabric **non officiel** inspiré de l'anime *Black Clover* : grimo
 | Java du mod | Java 21 |
 | Gradle | `9.9.4` via le wrapper (checksum vérifié) |
 | Daemon Gradle | Java 25, téléchargé automatiquement si absent |
+| Dépôt distant | `https://github.com/matdu06/BlackClover` (public, `main` protégée par PR + CI) |
 
-Le dépôt Git local est prêt sur la branche `main`. Le dépôt distant GitHub reste à créer : suivez [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md).
+## Bibliothèques VFX embarquées
+
+Les jars sont inclus dans le mod (`META-INF/jars`, déclarés dans `jars` du `fabric.mod.json`) : une seule installation suffit, sans ajouter ces mods à côté.
+
+| Bibliothèque | Version | Rôle |
+| --- | --- | --- |
+| ParticleDrawing (`bHnfm1ou`) | `1.0.41-BETA+mc1.21.8-fabric` | Particules procédurales, formes, émetteurs et animations synchronisées |
+| Spell Renderer (`PD0t9KBl`) | `26.4` | Rendu de sorts et effets visuels |
+| GeckoLib (`8BmcQJ2H`) | `5.2.2` | Animations d'entités et modèles animés (3D) |
+| `kotlin-stdlib` | `2.4.10` | Runtime requis par ParticleDrawing (jars imbriqués non résolus récursivement par Fabric Loader) |
+
+Détails et bibliothèques écartées : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Démarrage rapide
 
